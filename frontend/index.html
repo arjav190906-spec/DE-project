@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather ETL Dashboard</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <i data-lucide="cloud-lightning" class="logo-icon"></i>
+                    <span class="logo-text">WeatherCloud</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" id="btn-dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" id="btn-history">
+                    <i data-lucide="history"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item" id="btn-settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i data-lucide="user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Developer</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-wrapper">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="nav-left">
+                    <button class="mobile-toggle" id="mobile-toggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <h1 class="nav-title">Weather ETL Dashboard</h1>
+                    <div class="search-container">
+                        <input type="text" id="city-search" placeholder="Search city..." class="glass-input">
+                        <button id="search-btn" class="search-btn">
+                            <i data-lucide="search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <div class="status-indicator">
+                        <div class="status-dot online"></div>
+                        <span id="update-status">Live</span>
+                    </div>
+                    <div class="nav-icon-btn">
+                        <i data-lucide="bell"></i>
+                    </div>
+                    <div class="nav-user-icon">
+                        <i data-lucide="user-circle"></i>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Dashboard Content -->
+            <main class="content">
+                <div class="dashboard-grid">
+                    <!-- Main Weather Card -->
+                    <div class="card weather-main-card glass" id="weather-card">
+                        <div class="card-header">
+                            <h2 id="city-name" class="city-name">Loading...</h2>
+                            <div class="last-updated" id="last-updated">--:--:--</div>
+                        </div>
+                        <div class="weather-content">
+                            <div class="temp-container">
+                                <span id="temperature" class="temperature">--</span>
+                                <span class="unit">°C</span>
+                            </div>
+                            <div class="condition-container">
+                                <div id="weather-icon-container" class="weather-icon-large">
+                                    <i data-lucide="cloud-sun"></i>
+                                </div>
+                                <span id="weather-condition" class="condition-text">Fetching data...</span>
+                            </div>
+                        </div>
+                        <div class="weather-footer">
+                            <div class="stat-item">
+                                <i data-lucide="droplets"></i>
+                                <div class="stat-info">
+                                    <span class="stat-label">Humidity</span>
+                                    <span id="humidity" class="stat-value">--%</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i data-lucide="wind"></i>
+                                <div class="stat-info">
+                                    <span class="stat-label">Wind Speed</span>
+                                    <span id="wind-speed" class="stat-value">-- km/h</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Temperature Chart -->
+                    <div class="card chart-card glass">
+                        <div class="card-title">
+                            <i data-lucide="line-chart"></i>
+                            <span>Temperature Trends (Last 10 Records)</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="tempChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Live Overview Grid -->
+                    <div class="card overview-card glass">
+                        <div class="card-title">
+                            <i data-lucide="layout-grid"></i>
+                            <span>Live Indian Capitals Overview (Refreshes every 5s)</span>
+                        </div>
+                        <div id="capitals-grid" class="capitals-grid">
+                            <!-- Mini cards added by JS -->
+                            <div class="placeholder-text">Loading live updates...</div>
+                        </div>
+                    </div>
+
+                    <!-- History / Logs Table -->
+                    <div class="card table-card glass">
+                        <div class="card-title">
+                            <i data-lucide="list"></i>
+                            <span>Recent Weather Logs</span>
+                        </div>
+                        <div class="table-container">
+                            <table id="logs-table">
+                                <thead>
+                                    <tr>
+                                        <th>City</th>
+                                        <th>Temperature</th>
+                                        <th>Humidity</th>
+                                        <th>Weather</th>
+                                        <th>Timestamp</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="logs-body">
+                                    <!-- Rows added by JS -->
+                                    <tr class="placeholder-row">
+                                        <td colspan="5">Fetching data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-toast" class="toast hidden">
+        <i data-lucide="alert-circle"></i>
+        <span>API Connection Error</span>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
